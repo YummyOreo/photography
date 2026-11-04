@@ -507,6 +507,10 @@ footer a {
         padding: 1rem;
     }
 
+    nav ul li {
+        padding-left: 1rem;
+    }
+
     /* nav ul li:not(:last-child) { */
     /*     display: none; */
     /* } */
