@@ -184,7 +184,11 @@ function imageClick(image, gallery) {
     cont.id = ""
 
     let caption = document.createElement("p");
-    caption.textContent = image.caption;
+    if (image.link) {
+        caption.innerHTML = "<a target='_blank' href='" + image.link + "'>" + image.caption + "</a>"
+    } else {
+        caption.innerHTML = image.caption;
+    }
             console.log(image.caption)
     caption.classList.add("caption");
     caption.setAttribute("uid", image.uid)
@@ -248,7 +252,7 @@ function imageClick(image, gallery) {
 
     popup.addEventListener("click", (e) => {
         console.log(e.target)
-        if ((e.target.nodeName == "IMG" || e.target.nodeName == "P" || e.target.nodeName == "BUTTON" || e.target.nodeName == "VIDEO") && !e.target.classList.contains("back")) {
+        if ((e.target.nodeName == "IMG" || e.target.nodeName == "P" || e.target.nodeName == "A" || e.target.nodeName == "BUTTON" || e.target.nodeName == "VIDEO") && !e.target.classList.contains("back")) {
             return
         }
         popup.classList.remove("active");
@@ -313,11 +317,12 @@ export function importVideo(path, caption, thumbnail, width, height) {
     }
 }
 
-export function importPhoto(path, caption) {
+export function importPhoto(path, caption, link) {
     return {
         uid: uid(),
         src: path,
         caption: caption,
+        link: link,
         type: "img"
     }
 }
